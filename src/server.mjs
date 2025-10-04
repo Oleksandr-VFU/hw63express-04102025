@@ -2,8 +2,10 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import ejs from 'ejs';
+import cookieParser from 'cookie-parser';
 import usersRouter from './routes/users.mjs';
 import articlesRouter from './routes/articles.mjs';
+import settingsRouter from './routes/settings.mjs';
 import { requestLogger } from './middleware/index.mjs';
 
 // Отримуємо __dirname для ES modules
@@ -24,6 +26,12 @@ app.engine('ejs', ejs.renderFile);
 // Middleware для парсингу JSON
 app.use(express.json());
 
+// Middleware для парсингу URL-encoded даних форм
+app.use(express.urlencoded({ extended: true }));
+
+// Middleware для парсингу cookies
+app.use(cookieParser());
+
 // Налаштування статичних файлів
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
@@ -37,6 +45,7 @@ app.get('/', requestLogger, (req, res) => {
 // Підключення модульних маршрутів
 app.use('/users', usersRouter);
 app.use('/articles', articlesRouter);
+app.use('/settings', settingsRouter);
 
 // Глобальні обробники помилок
 
