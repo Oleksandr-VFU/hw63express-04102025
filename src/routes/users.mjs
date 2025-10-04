@@ -1,23 +1,21 @@
 import express from 'express';
-import { authMiddleware, validateUserData } from '../middleware/index.mjs';
 import { UserController } from '../controllers/index.mjs';
 
 const router = express.Router();
 
-// Застосовуємо аутентифікацію до всіх маршрутів користувачів
-router.use(authMiddleware);
+// JWT middleware вже застосовано в server.mjs
 
 // GET /users - отримати всіх користувачів
 router.get('/', UserController.getAllUsers);
 
 // POST /users - створити нового користувача
-router.post('/', validateUserData, UserController.createUser);
+router.post('/', UserController.createUser);
 
 // GET /users/:userId - отримати користувача за ID
 router.get('/:userId', UserController.getUserById);
 
 // PUT /users/:userId - оновити користувача
-router.put('/:userId', validateUserData, UserController.updateUser);
+router.put('/:userId', UserController.updateUser);
 
 // DELETE /users/:userId - видалити користувача
 router.delete('/:userId', UserController.deleteUser);
