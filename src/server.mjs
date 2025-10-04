@@ -24,6 +24,9 @@ app.engine('ejs', ejs.renderFile);
 // Middleware для парсингу JSON
 app.use(express.json());
 
+// Налаштування статичних файлів
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
 // Маршрути сервера
 
 // Root route з мідлваром логування
