@@ -1,0 +1,50 @@
+extends layout
+
+block content
+  h2 Деталі користувача
+  
+  if userExists
+    .user-card
+      h3 Користувач ID: #{userId}
+      p 
+        strong Статус: 
+        span.badge Користувач знайдений
+      p 
+        strong Дата перегляду: 
+        span= new Date().toLocaleString('uk-UA')
+      
+      .actions
+        p
+          strong Доступні дії:
+        ul
+          li Перегляд деталей користувача
+          li Оновлення інформації (PUT /users/#{userId})
+          li Видалення користувача (DELETE /users/#{userId})
+  else
+    .user-card
+      h3 Користувач не знайдений
+      p 
+        strong Помилка: 
+        span.error Користувач з ID "#{userId}" не існує в системі
+      p Спробуйте інший ID або перейдіть до списку користувачів
+  
+  .nav
+    a(href="/users") ← Назад до списку користувачів
+  
+  .api-endpoints
+    p
+      strong API endpoints для цього користувача:
+    ul
+      li
+        code GET /users/#{userId}
+        | - отримати користувача (JSON/HTML)
+      li
+        code PUT /users/#{userId}
+        | - оновити користувача (JSON)
+      li
+        code DELETE /users/#{userId}
+        | - видалити користувача (JSON)
+    
+    p
+      strong Примітка: 
+      | Веб-інтерфейс автоматично авторизований

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || "Express API з EJS" %></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .header h1 {
+            color: #495057;
+            margin: 0;
+        }
+        .nav {
+            margin: 20px 0;
+        }
+        .nav a {
+            display: inline-block;
+            margin-right: 20px;
+            padding: 8px 15px;
+            text-decoration: none;
+            color: #007bff;
+            background: #e7f3ff;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .nav a:hover {
+            background: #cce7ff;
+        }
+        .article-list {
+            list-style: none;
+            padding: 0;
+        }
+        .article-list li {
+            margin: 12px 0;
+        }
+        .article-list a {
+            display: block;
+            padding: 15px;
+            background: #e9ecef;
+            text-decoration: none;
+            color: #495057;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .article-list a:hover {
+            background: #dee2e6;
+        }
+        .api-endpoints {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .api-endpoints code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><%= title || "Express API" %></h1>
+        </div>
+        <div class="nav">
+            <a href="/">Головна</a>
+            <a href="/users">Користувачі</a>
+            <a href="/articles">Статті</a>
+        </div>
+        
+        <h2>Список статей</h2>
+        
+        <p>Тут відображаються всі статті в системі (доступно тільки для admin користувачів)</p>
+        
+        <% if (articles && articles.length > 0) { %>
+            <ul class="article-list">
+                <% articles.forEach(function(articleId) { %>
+                    <li>
+                        <a href="/articles/<%= articleId %>">Стаття ID: <%= articleId %></a>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>Статей не знайдено</p>
+        <% } %>
+        
+        <div class="api-endpoints">
+            <p><strong>API endpoints:</strong></p>
+            <ul>
+                <li>
+                    <code>GET /articles</code> - отримати список статей (JSON)
+                </li>
+                <li>
+                    <code>POST /articles</code> - створити нову статтю (JSON)
+                </li>
+                <li>
+                    <code>GET /articles/:id</code> - отримати статтю за ID (JSON/HTML)
+                </li>
+                <li>
+                    <code>PUT /articles/:id</code> - оновити статтю (JSON)
+                </li>
+                <li>
+                    <code>DELETE /articles/:id</code> - видалити статтю (JSON)
+                </li>
+            </ul>
+            
+            <p><strong>Примітка:</strong> Веб-інтерфейс автоматично авторизований</p>
+        </div>
+
+    </div>
+</body>
+</html>

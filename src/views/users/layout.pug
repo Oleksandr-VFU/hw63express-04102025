@@ -1,0 +1,111 @@
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title || "Express API з Pug"
+    style.
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+      .header {
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+      }
+      .header h1 {
+        color: #495057;
+        margin: 0;
+      }
+      .nav {
+        margin: 20px 0;
+      }
+      .nav a {
+        display: inline-block;
+        margin-right: 20px;
+        padding: 8px 15px;
+        text-decoration: none;
+        color: #007bff;
+        background: #e7f3ff;
+        border-radius: 5px;
+        transition: background 0.3s;
+      }
+      .nav a:hover {
+        background: #cce7ff;
+      }
+      .user-card {
+        border: 1px solid #dee2e6;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        background: #f8f9fa;
+        border-left: 4px solid #007bff;
+      }
+      .user-list {
+        list-style: none;
+        padding: 0;
+      }
+      .user-list li {
+        margin: 12px 0;
+      }
+      .user-list a {
+        display: block;
+        padding: 15px;
+        background: #e9ecef;
+        text-decoration: none;
+        color: #495057;
+        border-radius: 6px;
+        transition: background 0.3s;
+      }
+      .user-list a:hover {
+        background: #dee2e6;
+      }
+      .badge {
+        background: #28a745;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8em;
+      }
+      .error {
+        color: #dc3545;
+      }
+      .actions {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f1f3f4;
+        border-radius: 5px;
+      }
+      .api-endpoints {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 20px;
+      }
+      .api-endpoints code {
+        background: #e9ecef;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-weight: bold;
+      }
+  body
+    .container
+      .header
+        h1= title || "Express API"
+      .nav
+        a(href="/") Головна
+        a(href="/users") Користувачі
+        a(href="/articles") Статті
+      block content
